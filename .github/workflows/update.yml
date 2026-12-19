@@ -15,7 +15,11 @@ jobs:
       - name: Update Apps JSON
         run: |
           # 格式：仓库名|应用名|后缀|分类
-          APPS=("open-ani/animeko|Animeko|.ipa|entertainment" "bggRGjQaUbCoE/PiliPlus|PiliPlus|.ipa|utilities")
+          APPS=(
+            "open-ani/animeko|Animeko|.ipa|entertainment"
+            "bggRGjQaUbCoE/PiliPlus|PiliPlus|.ipa|utilities"
+            "Suwayomi/Suwayomi-Tsumiru|Tsumiru|.ipa|entertainment"
+          )
 
           for APP in "${APPS[@]}"; do
             IFS="|" read -r REPO NAME EXT CAT <<< "$APP"
@@ -25,13 +29,14 @@ jobs:
             API_URL="https://api.github.com/repos/$REPO/releases/latest"
             RELEASE_DATA=$(curl -sL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" "$API_URL")
 
-            if [[ -z "$RELEASE_DATA" || "$RELEASE_DATA" == *"message"* ]]; then
-              echo "Error: Could not fetch data for $REPO. Skipping."
+            # 用 tag_name 判断是否拉取成功，避免更新日志含 "message" 触发误判
+            if [[ -z "$RELEASE_DATA" ]] || ! echo "$RELEASE_DATA" | jq -e '.tag_name' >/dev/null 2>&1; then
+              echo "Error: Could not fetch valid release data for $REPO. Skipping."
               continue
             fi
 
             # 1. 提取版本号并进行特殊处理
-            RAW_VERSION=$(echo "$RELEASE_DATA" | jq -r .tag_name | sed 's/v//')
+            RAW_VERSION=$(echo "$RELEASE_DATA" | jq -r .tag_name | sed 's/^v//')
             if [[ "$NAME" == "PiliPlus" ]]; then
                 # 强制对齐 IPA 内部的 1.1.5
                 VERSION=$(echo "$RAW_VERSION" | cut -d'.' -f1-3)
@@ -53,14 +58,14 @@ jobs:
             SIZE=$(echo "$ASSET" | jq -r .size)
             DL_URL="https://gh-proxy.org/$RAW_URL"
             
-            # 3. 提取图标
+            # 3. 提取默认图标
             RAW_ICON_URL=$(echo "$RELEASE_DATA" | jq -r .author.avatar_url)
             ICON_URL="https://gh-proxy.org/$RAW_ICON_URL"
 
-            # 4. 原子化更新 JSON (移除 Patreon, 增加 Pricing, 更新清洗后的版本号)
+            # 4. 原子化更新 JSON (保留已有 iconURL)
             if jq --arg name "$NAME" --arg ver "$VERSION" --arg dl "$DL_URL" --arg size "$SIZE" --arg date "$DATE" --arg icon "$ICON_URL" --arg cat "$CAT" \
               '(.apps[] | select(.name == $name)) |= (
-                .iconURL = $icon |
+                .iconURL = (.iconURL // $icon) |
                 .category = $cat |
                 .localizedDescription = (.localizedDescription // .description // "No description provided.") |
                 .screenshots = (.screenshots // []) |
