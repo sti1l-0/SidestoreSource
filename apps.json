@@ -69,11 +69,11 @@
       "appPermissions": {},
       "versions": [
         {
-          "version": "1.6.6",
-          "date": "2026-12-02",
-          "downloadURL": "https://gh-proxy.org/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.6.6/tsumiru-v1.6.6-ios.ipa",
-          "size": 17582268,
-          "localizedDescription": "Updated to version 1.6.6"
+          "version": "1.7.0",
+          "date": "2026-12-09",
+          "downloadURL": "https://gh-proxy.org/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.7.0/tsumiru-v1.7.0-ios.ipa",
+          "size": 17464944,
+          "localizedDescription": "Updated to version 1.7.0"
         }
       ],
       "pricing": {
