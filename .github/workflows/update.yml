@@ -19,6 +19,7 @@ jobs:
             "open-ani/animeko|Animeko|.ipa|entertainment"
             "bggRGjQaUbCoE/PiliPlus|PiliPlus|.ipa|utilities"
             "Suwayomi/Suwayomi-Tsumiru|Tsumiru|.ipa|entertainment"
+            "sti1l-0/embyv|Embyv|.ipa|entertainment"
           )
 
           for APP in "${APPS[@]}"; do

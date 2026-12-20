@@ -80,6 +80,31 @@
         "price": 0,
         "currency": "USD"
       }
+    },
+    {
+      "name": "Embyv",
+      "bundleIdentifier": "com.embyv.desktop",
+      "developerName": "sti1l-0",
+      "subtitle": "Emby Media Client",
+      "localizedDescription": "Dark-theme Emby media client with ASS subtitles, danmaku, skip intro/outro, and gesture controls.",
+      "iconURL": "https://gh-proxy.org/https://raw.githubusercontent.com/sti1l-0/embyv/main/src-tauri/icons/icon.png",
+      "tintColor": "#5DB2F4",
+      "category": "entertainment",
+      "screenshots": [],
+      "appPermissions": {},
+      "versions": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-20",
+          "downloadURL": "https://gh-proxy.org/https://github.com/sti1l-0/embyv/releases/download/v0.3.0/Embyv-iOS-unsigned.ipa",
+          "size": 6399234,
+          "localizedDescription": "Updated to version 0.3.0"
+        }
+      ],
+      "pricing": {
+        "price": 0,
+        "currency": "USD"
+      }
     }
   ]
 }
