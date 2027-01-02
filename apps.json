@@ -19,11 +19,11 @@
       "appPermissions": {},
       "versions": [
         {
-          "version": "6.5.1",
-          "date": "2026-12-30",
-          "downloadURL": "https://gh-proxy.org/https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
-          "size": 49913460,
-          "localizedDescription": "Updated to version 6.5.1"
+          "version": "6.5.2",
+          "date": "2027-01-02",
+          "downloadURL": "https://gh-proxy.org/https://github.com/open-ani/animeko/releases/download/v6.5.2/ani-6.5.2.ipa",
+          "size": 49912613,
+          "localizedDescription": "Updated to version 6.5.2"
         }
       ],
       "pricing": {
